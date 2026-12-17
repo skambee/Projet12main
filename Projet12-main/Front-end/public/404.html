@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- prettier-ignore -->
+		<meta charset="utf-8">
+		<!-- prettier-ignore -->
+		<link rel="icon" href="%PUBLIC_URL%/favicon.ico">
+		<!-- prettier-ignore -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<!-- prettier-ignore -->
+		<meta name="theme-color" content="#000000">
+		<!-- prettier-ignore -->
+		<meta name="description" content="Web site created using create-react-app">
+		<!-- prettier-ignore -->
+		<link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png">
+		<!-- prettier-ignore -->
+		<link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+
+		<title>SportSee</title>
+		<script>
+			// Routage d’application monopage pour GitHub Pages
+			// Licence MIT — https://github.com/rafgraph/spa-github-pages
+			// Ce script transforme le chemin initial en paramètres d’URL,
+			// puis redirige vers l’adresse utilisable par le routeur React.
+			// Le fichier 404.html doit compter au moins 512 octets pour Internet Explorer.
+			// Pour une page de projet GitHub Pages (sous-dossier), conserver
+			// pathSegmentsToKeep = 1 ; pour un domaine personnel à la racine, utiliser 0.
+			var pathSegmentsToKeep = 1
+
+			var l = window.location
+			l.replace(
+				l.protocol +
+					'//' +
+					l.hostname +
+					(l.port ? ':' + l.port : '') +
+					l.pathname
+						.split('/')
+						.slice(0, 1 + pathSegmentsToKeep)
+						.join('/') +
+					'/?/' +
+					l.pathname
+						.slice(1)
+						.split('/')
+						.slice(pathSegmentsToKeep)
+						.join('/')
+						.replace(/&/g, '~and~') +
+					(l.search
+						? '&' + l.search.slice(1).replace(/&/g, '~and~')
+						: '') +
+					l.hash
+			)
+		</script>
+	</head>
+	<body></body>
+</html>

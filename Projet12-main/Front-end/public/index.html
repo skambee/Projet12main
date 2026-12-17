@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#000000" />
+		<meta
+			name="description"
+			content="Web site created using create-react-app"
+		/>
+		<link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+		<!--
+      manifest.json décrit les informations utilisées lorsque l’application est installée
+      sur un appareil mobile ou un ordinateur. Voir https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+		<link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+		<!--
+      La variable %PUBLIC_URL% dans les balises ci-dessus sera remplacée par l’URL du dossier
+      `public` pendant la compilation. Seuls les fichiers de ce dossier peuvent être référencés ici.
+
+      Contrairement aux chemins absolus, "%PUBLIC_URL%/favicon.ico" fonctionne
+      même lorsque l’application est publiée dans un sous-dossier.
+    -->
+		<title>SportSee</title>
+
+		<!-- Début du script de routage pour GitHub Pages -->
+		<script>
+			// Routage d’application monopage pour GitHub Pages
+			// Licence MIT — https://github.com/rafgraph/spa-github-pages
+			// Le script lit l’URL transmise dans la requête et rétablit le chemin
+			// correct via l’historique du navigateur, sans rechargement de page.
+			// Le routeur React retrouvera ensuite le bon chemin.
+			;(function (l) {
+				if (l.search[1] === '/') {
+					var decoded = l.search
+						.slice(1)
+						.split('&')
+						.map(function (s) {
+							return s.replace(/~and~/g, '&')
+						})
+						.join('?')
+					window.history.replaceState(
+						null,
+						null,
+						l.pathname.slice(0, -1) + decoded + l.hash
+					)
+				}
+			})(window.location)
+		</script>
+		<!-- Fin du script de routage pour GitHub Pages -->
+	</head>
+	<body>
+		<noscript>You need to enable JavaScript to run this app.</noscript>
+		<div id="root"></div>
+		<!--
+      Ce fichier HTML est un modèle : ouvert seul, il affiche une page vide.
+      Il est possible d’y ajouter des polices, métadonnées ou scripts de mesure.
+      La compilation insère les scripts de l’application dans la balise <body>.
+      Démarrer avec `npm start` et créer la version de production avec `npm run build`.
+    --></body>
+</html>
