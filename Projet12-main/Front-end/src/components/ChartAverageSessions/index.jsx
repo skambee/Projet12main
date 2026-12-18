@@ -20,7 +20,6 @@ import './style.scss'
  * @returns { React.Component } Un composant React.
  */
 function ChartAverageSessions({ data }) {
-	// SOUTENANCE · DIAPO 8 [1] : remplace les jours 1…7 par L, M, M, J, V, S, D.
 	const formatLabel = (value) => {
 		if (value === 1) return 'L'
 		if (value === 2) return 'M'
@@ -39,7 +38,6 @@ function ChartAverageSessions({ data }) {
 				sessions
 			</h3>
 			<ResponsiveContainer width="90%" height="70%" className={'center'}>
-				{/* SOUTENANCE · DIAPO 8 [2] : LineChart affiche l'évolution des minutes par jour. */}
 				<LineChart data={data}>
 					{/* sessionLength = durée moyenne ; les points sont reliés par une courbe. */}
 					<Line

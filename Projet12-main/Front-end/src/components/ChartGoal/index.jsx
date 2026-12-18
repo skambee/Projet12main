@@ -14,11 +14,8 @@ import './style.scss'
  * @returns {React.Component} Composant React de l’anneau de score.
  */
 function ChartGoal({ data }) {
-    // SOUTENANCE · DIAPOS 7 ET 8 [1] : data.score vaut entre 0 et 1.
-    // On écarte les valeurs non numériques, puis on limite le résultat à [0, 1].
+    // Limite le score à une valeur numérique comprise entre 0 et 1.
     const score = Number.isFinite(data.score) ? Math.min(1, Math.max(0, data.score)) : 0
-    // SOUTENANCE · DIAPO 8 [2] : le PieChart reçoit deux parts totalisant 100 %.
-    // Pour Karl : 0,12 (rouge) + 0,88 (fond) = 1.
     const segments = [
         { name: 'Progression', value: score },
         { name: 'Reste', value: 1 - score },
@@ -28,7 +25,6 @@ function ChartGoal({ data }) {
         <>
             <h3 className="chartgoal-title">Score</h3>
             <ResponsiveContainer width="70%" height="70%" className="center">
-                {/* SOUTENANCE · DIAPO 8 [3] : innerRadius crée le trou central. */}
                 {/* L'arc rouge représente le score et l'autre part complète l'anneau. */}
                 <PieChart>
                     <Pie

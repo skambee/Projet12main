@@ -1,19 +1,5 @@
 # SportSee - Projet 12 OpenClassrooms
 
-## Installation recommandée sur Windows avec npm
-
-Pour le front-end, utilise de préférence :
-
-```powershell
-cd Front-end
-npm ci --no-audit --no-fund --registry=https://registry.npmjs.org/
-npm start
-```
-
-Si npm affiche `npm WARN deprecated`, ce sont des avertissements normaux.
-Si npm affiche `npm error Exit handler never called!`, ouvre `Front-end/INSTALLATION_WINDOWS_NPM.md` et suis la procédure de nettoyage.
-
-
 SportSee est une application React qui affiche le profil sportif d'un utilisateur à partir d'une API Node.js locale.  
 Ce README explique comment installer le projet, lancer le back-end, lancer le front-end et accéder au site dans le navigateur.
 
@@ -23,7 +9,7 @@ Ce README explique comment installer le projet, lancer le back-end, lancer le fr
 
 Avant de commencer, installez :
 
-- **Node.js** version 16 ou supérieure ;
+- **Node.js** version 18 ou 20 recommandée ;
 - **npm** version 8 ou supérieure ;
 - un terminal : PowerShell, Terminal macOS, Git Bash ou terminal VS Code.
 
@@ -211,7 +197,16 @@ npm start
 
 ---
 
-## 10. Problèmes fréquents
+## 10. Modèle de données
+
+`Front-end/src/services/sportSeeApi.js` définit la classe `SportSeeApi`.
+Le hook `useSportSeeData` crée une instance pour l'identifiant du profil et
+charge en parallèle les quatre ressources normalisées : profil, activité,
+sessions moyennes et performances. La classe utilise l'API ou les fichiers
+JSON locaux selon la configuration, sans modifier le format des données
+transmises aux composants React.
+
+## 11. Problèmes fréquents
 
 ### Le site ne charge pas les données
 
@@ -246,7 +241,7 @@ Vérifiez que l'URL contient bien `/SportSee/profil/12` ou `/SportSee/profil/18`
 
 ---
 
-## 11. Résumé rapide
+## 12. Résumé rapide
 
 Terminal 1 :
 
@@ -280,12 +275,12 @@ cd Front-end
 npm ci
 ```
 
-Si tu as déjà lancé une installation qui semble bloquée, arrête-la avec `Ctrl + C`, puis nettoie l’installation :
+Si npm affiche `Exit handler never called!` ou si une installation semble bloquée, arrêtez-la avec `Ctrl + C`, puis nettoyez l’installation :
 
 ### Windows PowerShell
 
 ```bash
-Remove-Item -Recurse -Force node_modules
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
 npm cache clean --force
 npm ci
 ```

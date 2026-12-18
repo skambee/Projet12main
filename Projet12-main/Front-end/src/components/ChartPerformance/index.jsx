@@ -29,8 +29,6 @@ function ChartPerformance({ data }) {
 	 * @returns Un composant Text contenant le libellé.
 	 */
 	const renderPolarAngleAxis = ({ payload, x, y, cx, cy, ...rest }) => {
-		// SOUTENANCE · DIAPO 8 [3] : traduit les catégories de l'API.
-		// Exemple : Strength devient Force sur le radar.
 		/**
 		 * Convertit les catégories de performance en libellés français.
 		 *
@@ -65,7 +63,6 @@ function ChartPerformance({ data }) {
 	return (
 		<>
 			<ResponsiveContainer width="100%" height="100%">
-				{/* SOUTENANCE · DIAPO 8 [4] : reverse change l'ordre visuel des axes. */}
 				{/* La copie avec [...] évite de modifier le tableau d'origine. */}
 				<RadarChart outerRadius={90} data={[...data.data].reverse()}>
 					<PolarGrid radialLines={false} />

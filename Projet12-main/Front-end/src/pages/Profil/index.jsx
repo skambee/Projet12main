@@ -25,12 +25,9 @@ import './style.scss'
 function Profil() {
 	document.title = 'Profil - SportSee'
 
-	// SOUTENANCE · DIAPOS 3 ET 12 [1] : React Router lit l'ID dans l'URL.
-	// Le hook récupère ensuite toutes les données associées à cet utilisateur.
 	const { userId } = useParams()
 	const { data, isLoading, error } = useSportSeeData(userId)
 
-	// SOUTENANCE · DIAPO 11 [2] : l'utilisateur voit un état de chargement.
 	if (isLoading) {
 		return (
 			<section className="profil-wrapper">
@@ -39,8 +36,6 @@ function Profil() {
 		)
 	}
 
-	// SOUTENANCE · DIAPO 11 [3] : en cas d'échec, on affiche un message
-	// plutôt qu'un écran cassé ou des graphiques avec des données manquantes.
 	if (error || !data) {
 		return (
 			<section className="profil-wrapper">
@@ -49,8 +44,6 @@ function Profil() {
 		)
 	}
 
-	// SOUTENANCE · DIAPO 4 [4] : les données sont déjà normalisées.
-	// Cette page ne fait aucun fetch : elle transmet des props aux composants.
 	const { user, activity, averageSessions, performance } = data
 
 	return (
@@ -63,7 +56,6 @@ function Profil() {
 				<p className="profil-subtitle">
 					Félicitations ! Vous avez explosé vos objectifs hier 👏
 				</p>
-				{/* SOUTENANCE · DIAPO 3 [5] : quatre graphiques + quatre cartes nutrition. */}
 				<div className="dashboard">
 					<div className="dashboard-charts-wrapper">
 						<div className="activity-charts">

@@ -22,12 +22,9 @@ import './style.scss'
  * @returns { React.Component } Un composant React.
  */
 function ChartActivity({ data }) {
-	// SOUTENANCE · DIAPO 9 [1] : data = activité normalisée (liste de séances).
-	// Ex. chaque séance contient day, kilogram et calories.
 	return (
 		<>
 			<h3 className="chartactivity-title">Activité quotidienne</h3>
-			{/* SOUTENANCE · DIAPO 9 [2] : Recharts adapte le graphique à la taille de sa carte. */}
 			<ResponsiveContainer width="100%" height="100%">
 				<BarChart data={data} barSize={7} barGap={8}>
 					<CartesianGrid strokeDasharray="3" vertical={false} />
@@ -53,7 +50,6 @@ function ChartActivity({ data }) {
 						tickCount={3}
 					/>
 					<YAxis hide yAxisId="calories" />
-					{/* SOUTENANCE · DIAPO 9 [3] : affiche les valeurs au survol. */}
 					<Tooltip
 						content={<CustomToolTip />}
 						cursor={{ fill: 'rgba(196, 196, 196, 0.5)' }}

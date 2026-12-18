@@ -17,8 +17,6 @@ import Community from './pages/Community'
  * @returns { React.Component } Un composant React.
  */
 function Router() {
-	// SOUTENANCE · DIAPO 12 [1] : /SportSee/profil/:userId est une route dynamique.
-	// Le même composant Profil sert pour /12 et /18, seules les données changent.
 	return (
 		<React.StrictMode>
 			<BrowserRouter basename="/SportSee">
